@@ -4,7 +4,7 @@
   "functions": {
     "index.js": {
       "maxDuration": 300,
-      "includeFiles": "{frontend/pages/**,backend/db/migrations/**}"
+      "includeFiles": "{frontend/pages/**,backend/db/migrations/**,node_modules/@electric-sql/pglite/dist/pglite.*,node_modules/pdfkit/js/data/**}"
     }
   }
 }
