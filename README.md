@@ -1,6 +1,3 @@
-# CricBid-Cricket-Auction-
-🏏 CricBid — A real-time multiplayer cricket auction platform featuring live bidding, ₹100 Crore virtual team budgets, captain dashboards, and live spectator mode.
-
 **CricBid – Real-Time Cricket Player Auction Platform 🏏**
 
 CricBid is a full-stack, real-time cricket player auction platform designed to simulate a professional IPL-style auction experience. The application enables users to create auction rooms, configure teams, assign captains, register players, and conduct live bidding with a virtual budget of ₹100 Crore per team.
