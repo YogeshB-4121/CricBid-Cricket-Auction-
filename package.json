@@ -1,0 +1,41 @@
+{
+  "name": "cricbid-arena",
+  "version": "1.0.0",
+  "description": "Real-time multiplayer cricket player auction platform with PostgreSQL/Supabase, Express, and Socket.IO",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "migrate": "node backend/db/migrate.js",
+    "test": "node --test tests/e2e.test.js"
+  },
+  "keywords": [
+    "cricket",
+    "auction",
+    "ipl",
+    "socketio",
+    "postgresql",
+    "supabase"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@supabase/supabase-js": "^2.90.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide": "^0.577.0",
+    "multer": "^2.1.1",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.18.0",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
