@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Page Not Found — CricBid Arena</title>
+  <link rel="icon" type="image/jpeg" href="/assets/cricbid-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <img src="/assets/cricbid-logo.jpg" alt="CricBid Logo" class="brand-logo-img" />
+        <span>CricBid <span class="brand-accent">Arena</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container page-shell" style="display:grid;place-items:center;">
+    <div class="card card-gold" style="max-width:520px;text-align:center;padding:38px 28px;">
+      <div class="mono text-gold" style="font-size:3.5rem;font-weight:900;">404</div>
+      <h1 style="margin:6px 0 10px;">Out of Bounds!</h1>
+      <p class="text-muted" style="margin:0 0 22px;">
+        The auction room or page you requested could not be found. Check your room code or return to the arena home.
+      </p>
+      <div class="flex gap-sm justify-between" style="justify-content:center;">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/create" class="btn btn-outline">Create Auction Room</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

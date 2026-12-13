@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Squad — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell">
+    <section id="squadHero" class="card card-emerald animate-in">Loading team squad...</section>
+    <section id="squadStats" class="grid-4 mt-lg"></section>
+    <section class="card mt-lg">
+      <h2 style="margin:0 0 14px;font-size:1.25rem;">Role-Wise Squad Breakdown</h2>
+      <div id="roleBreakdownGrid" class="grid-4"></div>
+    </section>
+    <section class="card mt-lg">
+      <h2 style="margin:0 0 14px;font-size:1.25rem;">Purchased Squad Roster</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player Name</th>
+              <th>Role</th>
+              <th>Base Price</th>
+              <th>Auction Price</th>
+            </tr>
+          </thead>
+          <tbody id="squadTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/teamSquad.js"></script>
+</body>
+</html>

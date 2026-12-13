@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Auction Captain Arena — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auction.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <div class="auction-topbar">
+    <div class="flex items-center gap-sm flex-wrap">
+      <span class="badge badge-live" id="captainTeamBadge">CAPTAIN</span>
+      <strong id="roomTitleBar">Loading...</strong>
+    </div>
+    <div class="flex items-center gap-md flex-wrap">
+      <div>Purse Left: <strong class="mono text-emerald" id="myPurseText">-</strong></div>
+      <a id="mySquadLink" href="#" class="btn btn-sm btn-outline">My Squad</a>
+    </div>
+  </div>
+
+  <div class="mobile-panel-toggles" style="padding:10px 12px 0;">
+    <button type="button" class="btn btn-sm btn-outline" data-toggle="leftPanel">Teams & Purses</button>
+    <button type="button" class="btn btn-sm btn-outline" data-toggle="rightPanel">Bid History</button>
+  </div>
+
+  <main class="auction-shell">
+    <aside class="auction-panel auction-panel-left mobile-collapsible" id="leftPanel">
+      <div class="auction-panel-header">
+        <span>Franchise Standings</span>
+        <span class="badge badge-neutral" id="teamCountLabel">0</span>
+      </div>
+      <div class="auction-panel-body" id="teamsPanelBody"></div>
+    </aside>
+
+    <section class="auction-stage" id="auctionStage"></section>
+
+    <aside class="auction-panel auction-panel-right mobile-collapsible" id="rightPanel">
+      <div class="auction-panel-header">
+        <span>Live Bid History & Activity</span>
+      </div>
+      <div class="auction-panel-body" id="bidFeedBody"></div>
+    </aside>
+  </main>
+
+  <footer class="auction-dock">
+    <div class="auction-dock-inner">
+      <div class="flex items-center gap-md flex-wrap">
+        <div>
+          <div class="bid-metric-label">MINIMUM NEXT BID</div>
+          <div class="mono text-gold" style="font-size:1.2rem;font-weight:900;" id="minNextBidLabel">-</div>
+        </div>
+        <div id="bidStatusHint" class="text-muted" style="font-size:0.86rem;"></div>
+      </div>
+      <div class="flex flex-wrap gap-sm items-center">
+        <button id="bidMinBtn" class="btn btn-primary btn-lg" disabled>PLACE BID</button>
+        <button id="bidPlus25Btn" class="btn btn-secondary" disabled>+₹25L</button>
+        <button id="bidPlus50Btn" class="btn btn-secondary" disabled>+₹50L</button>
+        <button id="bidPlus1CrBtn" class="btn btn-gold" disabled>+₹1 Cr</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/pages/liveCaptain.js"></script>
+</body>
+</html>

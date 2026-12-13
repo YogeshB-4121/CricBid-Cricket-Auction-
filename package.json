@@ -2,10 +2,13 @@
   "name": "cricbid-arena",
   "version": "1.0.0",
   "description": "Real-time multiplayer cricket player auction platform with PostgreSQL/Supabase, Express, and Socket.IO",
-  "main": "backend/server.js",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "node --watch backend/server.js",
+    "start": "node index.js",
+    "dev": "node --watch index.js",
     "migrate": "node backend/db/migrate.js",
     "test": "node --test tests/e2e.test.js"
   },

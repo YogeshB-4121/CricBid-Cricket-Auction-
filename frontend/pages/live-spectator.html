@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Spectator Broadcast — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auction.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <div class="auction-topbar">
+    <div class="flex items-center gap-sm flex-wrap">
+      <span class="badge badge-live">LIVE SPECTATOR MODE • READ ONLY</span>
+      <strong id="roomTitleBar">Connecting to auction stream...</strong>
+      <span class="badge badge-gold" id="spectatorBadge">1 Watching</span>
+    </div>
+    <div class="flex items-center gap-sm flex-wrap">
+      <button id="copyLinkBtn" class="btn btn-sm btn-outline">Copy Watch Link</button>
+      <a id="resultsLink" href="#" class="btn btn-sm btn-gold">Results & Squads</a>
+    </div>
+  </div>
+
+  <div class="mobile-panel-toggles" style="padding:10px 12px 0;">
+    <button type="button" class="btn btn-sm btn-outline" data-toggle="leftPanel">Teams & Purses</button>
+    <button type="button" class="btn btn-sm btn-outline" data-toggle="rightPanel">Bid History & Sold</button>
+  </div>
+
+  <main class="auction-shell">
+    <aside class="auction-panel auction-panel-left mobile-collapsible" id="leftPanel">
+      <div class="auction-panel-header">
+        <span>Teams & Remaining Purses</span>
+        <span class="badge badge-neutral" id="teamCountLabel">0</span>
+      </div>
+      <div class="auction-panel-body" id="teamsPanelBody"></div>
+    </aside>
+
+    <section class="auction-stage" id="auctionStage"></section>
+
+    <aside class="auction-panel auction-panel-right mobile-collapsible" id="rightPanel">
+      <div class="auction-panel-header">
+        <span>Live Bid Feed & Sold Players</span>
+      </div>
+      <div class="auction-panel-body">
+        <div id="bidFeedBody" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="stat-label mt-md">Players Sold So Far</div>
+        <div id="soldPlayersMini" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/pages/liveSpectator.js"></script>
+</body>
+</html>

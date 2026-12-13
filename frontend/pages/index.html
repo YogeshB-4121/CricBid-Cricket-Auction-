@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CricBid Arena — Real-Time Cricket Player Auction Platform</title>
+  <link rel="icon" type="image/jpeg" href="/assets/cricbid-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell">
+    <section class="hero-banner cricket-pitch-card animate-in">
+      <div class="hero-split hero-split-legends">
+        <div>
+          <span class="wizard-step-pill"><i data-lucide="trophy" style="width:14px;height:14px;"></i> Cricket Stadium Live Auction • ₹100 Cr Purse</span>
+          <h1 class="hero-title">Build Your Dream Franchise.<br><span class="brand-accent">Bid Live With ₹100 Crore.</span></h1>
+          <p class="text-muted" style="max-width:600px;font-size:1.02rem;margin:0 0 18px;">
+            Inspired by the great Indian legends of cricket — host real-time auctions with 2 to 20 custom teams,
+            host-curated player pools &amp; base prices, synchronized countdown timers, and live spectator streams.
+          </p>
+          <div class="legends-pill-row mb-md">
+            <span class="legend-chip">Sachin Tendulkar</span>
+            <span class="legend-chip">MS Dhoni</span>
+            <span class="legend-chip">Virat Kohli</span>
+            <span class="legend-chip">Kapil Dev</span>
+            <span class="legend-chip">Rohit Sharma</span>
+            <span class="legend-chip">Jasprit Bumrah</span>
+          </div>
+          <div class="flex flex-wrap gap-md">
+            <a href="/create" class="btn btn-primary btn-lg">
+              <i data-lucide="plus-circle" style="width:20px;height:20px;"></i> Create Auction Room
+            </a>
+            <a href="/captain/login" class="btn btn-gold btn-lg">
+              <i data-lucide="shield" style="width:20px;height:20px;"></i> Captain Login
+            </a>
+          </div>
+        </div>
+        <div class="hero-legends-frame">
+          <img src="/assets/indian-legends-hero.jpg" alt="Great Indian Legends of Cricket" class="hero-legends-img" />
+          <div class="hero-legends-caption">
+            <span class="badge badge-gold">GREAT INDIAN LEGENDS OF CRICKET</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3 mt-lg">
+      <div class="card">
+        <h3 style="margin:0 0 8px;display:flex;align-items:center;gap:8px;">
+          <i data-lucide="tv" class="text-emerald" style="width:20px;height:20px;"></i> Watch Live Auction
+        </h3>
+        <p class="text-muted" style="margin:0 0 14px;font-size:0.9rem;">Enter a room code to open the read-only live spectator broadcast.</p>
+        <form id="watchRoomForm" class="flex gap-sm">
+          <input id="watchRoomCode" class="form-input mono" placeholder="e.g. CB7X9K2M" required />
+          <button type="submit" class="btn btn-secondary">Watch</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;display:flex;align-items:center;gap:8px;">
+          <i data-lucide="key-round" class="text-gold" style="width:20px;height:20px;"></i> Host Resume
+        </h3>
+        <p class="text-muted" style="margin:0 0 14px;font-size:0.9rem;">Sign back into your auction room as host using your room passcode.</p>
+        <form id="hostLoginForm" class="flex flex-col gap-sm" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="flex gap-sm">
+            <input id="hostRoomCode" class="form-input mono" placeholder="Room Code" required />
+            <input id="hostPasscode" type="password" class="form-input" placeholder="Passcode" required />
+          </div>
+          <button type="submit" class="btn btn-outline">Open Host Console</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;display:flex;align-items:center;gap:8px;">
+          <i data-lucide="coins" class="text-emerald" style="width:20px;height:20px;"></i> Virtual ₹100 Cr Purse
+        </h3>
+        <p class="text-muted" style="margin:0;font-size:0.9rem;">
+          Every franchise starts with ₹100 Crore virtual-only budget. Strict server-side validation blocks over-budget or duplicate bids.
+        </p>
+      </div>
+    </section>
+
+    <section class="card mt-lg">
+      <div class="flex items-center justify-between flex-wrap gap-sm mb-md">
+        <div>
+          <h2 style="margin:0;font-size:1.3rem;">Recent Auction Rooms</h2>
+          <p class="text-muted" style="margin:4px 0 0;font-size:0.88rem;">Jump into an active spectator stream or inspect completed auction results.</p>
+        </div>
+        <a href="/create" class="btn btn-sm btn-primary">+ New Room</a>
+      </div>
+      <div id="recentRoomsList" class="grid-3">
+        <div class="text-muted">Loading auction rooms...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

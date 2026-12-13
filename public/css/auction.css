@@ -1,0 +1,267 @@
+/* Apple TV Sports / macOS Liquid Glass Live Auction Arena */
+.auction-topbar {
+  background: rgba(18, 18, 22, 0.76);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auction-shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 325px;
+  gap: 16px;
+  padding: 16px 22px 115px;
+  max-width: 1680px;
+  margin: 0 auto;
+  min-height: calc(100vh - 126px);
+}
+
+.auction-panel {
+  background: rgba(28, 28, 30, 0.74);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(100vh - 178px);
+  box-shadow: var(--shadow-card);
+}
+
+.auction-panel-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(44, 44, 46, 0.35);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.auction-panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auction-team-row {
+  padding: 12px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(44, 44, 46, 0.42);
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.auction-team-row.leading {
+  border-color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(255, 214, 10, 0.15), rgba(48, 209, 88, 0.08));
+  box-shadow: 0 8px 24px rgba(255, 214, 10, 0.14);
+}
+
+.auction-team-row.my-team {
+  border-color: var(--emerald);
+}
+
+/* Center Broadcast Stage */
+.auction-stage {
+  position: relative;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(48, 209, 88, 0.14), transparent 52%),
+    radial-gradient(circle at 50% 88%, rgba(255, 159, 10, 0.12), transparent 55%),
+    rgba(24, 24, 28, 0.82);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.stage-player-hero {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.stage-player-photo {
+  width: 200px;
+  height: 230px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold);
+  background: rgba(44, 44, 46, 0.65);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  margin: 0 auto;
+}
+
+.stage-player-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage-player-initials {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+
+.stage-player-name {
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 8px 0 8px;
+  line-height: 1.08;
+}
+
+.stage-bid-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: rgba(14, 14, 18, 0.72);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.bid-metric-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.bid-metric-amount {
+  font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(circle, rgba(48, 209, 88, 0.14), rgba(14, 14, 18, 0.92));
+  border: 3px solid var(--emerald);
+  box-shadow: 0 0 28px rgba(48, 209, 88, 0.26);
+}
+
+.countdown-ring.urgent {
+  border-color: var(--crimson);
+  background: radial-gradient(circle, rgba(255, 69, 58, 0.22), rgba(14, 14, 18, 0.92));
+  box-shadow: 0 0 28px rgba(255, 69, 58, 0.4);
+}
+
+.countdown-seconds {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gavel-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(10, 10, 14, 0.78);
+  backdrop-filter: saturate(180%) blur(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.gavel-stamp {
+  padding: 12px 34px;
+  border-radius: 18px;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  border: 4px solid;
+  animation: stampIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gavel-stamp.sold {
+  color: var(--emerald);
+  border-color: var(--emerald);
+  background: rgba(48, 209, 88, 0.14);
+  box-shadow: 0 0 42px rgba(48, 209, 88, 0.35);
+}
+
+.gavel-stamp.unsold {
+  color: #ff6961;
+  border-color: var(--crimson);
+  background: rgba(255, 69, 58, 0.14);
+  box-shadow: 0 0 36px rgba(255, 69, 58, 0.3);
+}
+
+.bid-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(44, 44, 46, 0.45);
+  border-left: 3px solid var(--emerald);
+  font-size: 0.85rem;
+}
+
+.auction-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  background: rgba(18, 18, 22, 0.82);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border-top: 1px solid var(--border-strong);
+  padding: 12px 22px;
+}
+
+.auction-dock-inner {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mobile-panel-toggles {
+  display: none;
+  gap: 8px;
+  margin-bottom: 10px;
+}

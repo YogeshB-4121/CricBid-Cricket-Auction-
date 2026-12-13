@@ -1,0 +1,43 @@
+:root {
+  --bg-base: #000000;
+  --bg-navy: #0a0b10;
+  --bg-surface: rgba(28, 28, 30, 0.72);
+  --bg-card: rgba(28, 28, 30, 0.78);
+  --bg-elevated: rgba(44, 44, 46, 0.76);
+  --bg-input: rgba(18, 18, 22, 0.86);
+
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-gold: rgba(255, 214, 10, 0.38);
+  --border-emerald: rgba(48, 209, 88, 0.42);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #d1d1d6;
+  --text-muted: #98989d;
+  --text-dim: #636366;
+
+  --emerald: #30d158;
+  --emerald-bright: #32d74b;
+  --emerald-glow: rgba(48, 209, 88, 0.24);
+
+  --gold: #ff9f0a;
+  --gold-light: #ffd60a;
+  --gold-glow: rgba(255, 214, 10, 0.22);
+
+  --crimson: #ff453a;
+  --crimson-soft: rgba(255, 69, 58, 0.16);
+  --sky: #64d2ff;
+  --violet: #bf5af2;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-glow-emerald: 0 8px 28px rgba(48, 209, 88, 0.25);
+  --shadow-glow-gold: 0 8px 30px rgba(255, 214, 10, 0.22);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Outfit', 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

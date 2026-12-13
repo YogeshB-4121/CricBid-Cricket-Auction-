@@ -50,7 +50,8 @@ cricket-auction/
 │   │   ├── roomService.js
 │   │   └── utils.js
 │   └── server.js
-├── frontend/
+├── public/
+│   ├── assets/                  # CricBid logo & Indian cricket legends hero artwork
 │   ├── css/                     # tokens.css, base.css, components.css, auction.css, responsive.css
 │   ├── js/
 │   │   ├── api.js
@@ -60,7 +61,11 @@ cricket-auction/
 │   │   ├── squadView.js
 │   │   ├── ui.js
 │   │   └── pages/               # 15 modular ES6+ page controllers
+│   └── vendor/                  # lucide.min.js
+├── frontend/
 │   └── pages/                   # 16 modular HTML5 pages
+├── index.js                     # Vercel Fluid Compute & local HTTP/Socket.IO entrypoint
+├── vercel.json                  # Vercel Fluid Compute configuration
 ├── tests/
 │   └── e2e.test.js              # Automated full-workflow & Socket.IO E2E suite
 ├── .env.example

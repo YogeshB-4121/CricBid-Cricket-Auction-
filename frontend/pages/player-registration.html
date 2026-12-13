@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host-Managed Player Registration — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell" style="max-width:680px;">
+    <div class="card card-gold animate-in">
+      <span class="badge badge-gold">HOST MANAGED</span>
+      <h1 style="margin:10px 0 8px;">Player Registration Is Managed by the Host</h1>
+      <p class="text-muted" style="margin:0 0 20px;">
+        In this auction, the Host registers all players and sets their base prices in the Player Pool.
+        Captains participate in real-time bidding using their ₹100 Crore virtual purse.
+      </p>
+      <div class="flex gap-sm flex-wrap">
+        <a id="dashLink" href="/" class="btn btn-primary">Go to Captain Dashboard</a>
+        <a id="liveLink" href="/" class="btn btn-gold">Open Live Bidding Arena</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/playerRegistration.js"></script>
+</body>
+</html>

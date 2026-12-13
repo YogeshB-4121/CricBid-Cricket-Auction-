@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Player Registration & Pool — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell">
+    <div class="flex items-center justify-between flex-wrap gap-md mb-md">
+      <div>
+        <span class="badge badge-gold">HOST PLAYER REGISTRATION & POOL</span>
+        <h1 style="margin:8px 0 4px;" id="poolTitle">Register Players & Manage Auction Pool</h1>
+        <p class="text-muted" style="margin:0;">Add players and set their base prices, organize the auction order, and launch the live auction.</p>
+      </div>
+      <div class="flex flex-wrap gap-sm">
+        <button id="toggleLockBtn" class="btn btn-secondary">Lock Pool</button>
+        <button id="randomizeBtn" class="btn btn-outline">Randomize Order</button>
+        <button id="openLobbyBtn" class="btn btn-primary">Open Lobby</button>
+        <button id="startAuctionBtn" class="btn btn-gold">Start Live Auction</button>
+      </div>
+    </div>
+
+    <section class="card card-emerald mb-md">
+      <div class="flex items-center justify-between flex-wrap gap-md">
+        <div>
+          <h3 style="margin:0 0 4px;">Live Spectator Broadcast Link</h3>
+          <p class="text-muted" style="margin:0;font-size:0.86rem;">Share this read-only link on WhatsApp, Telegram, Instagram, or anywhere for real-time viewing.</p>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <button id="genSpectatorBtn" class="btn btn-sm btn-primary">GENERATE LIVE SPECTATOR LINK</button>
+          <button id="copySpectatorBtn" class="btn btn-sm btn-gold">COPY SPECTATOR LINK</button>
+          <a id="waShareBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">WhatsApp</a>
+          <a id="tgShareBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Telegram</a>
+        </div>
+      </div>
+      <input id="spectatorUrlInput" class="form-input mono mt-sm hidden" readonly />
+    </section>
+
+    <section class="grid-4 mb-md" id="poolStatsGrid"></section>
+
+    <section class="card card-gold mb-md" id="hostRegisterCard">
+      <div class="flex items-center justify-between flex-wrap gap-sm mb-md">
+        <div>
+          <h2 style="margin:0;font-size:1.35rem;" id="formTitle">Register Player & Base Price</h2>
+          <p class="text-muted" style="margin:2px 0 0;font-size:0.86rem;">Add players to the consolidated auction pool and set each player's opening base price.</p>
+        </div>
+        <span id="lockBadge" class="badge badge-live">Registration Open</span>
+      </div>
+
+      <form id="hostPlayerForm" class="flex" style="flex-direction:column;gap:14px;">
+        <input type="hidden" id="editingPlayerId" value="" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="playerName">Player Full Name *</label>
+            <input id="playerName" class="form-input" placeholder="e.g. Virat Kohli" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Player Role *</label>
+            <input type="hidden" id="playerRole" value="Batter" />
+            <div class="role-selector" id="roleSelector">
+              <button type="button" class="role-option selected" data-role="Batter">
+                <i data-lucide="swords" style="width:16px;height:16px;color:#7dd3fc;"></i> Batter
+              </button>
+              <button type="button" class="role-option" data-role="Bowler">
+                <i data-lucide="flame" style="width:16px;height:16px;color:#fda4af;"></i> Bowler
+              </button>
+              <button type="button" class="role-option" data-role="All-Rounder">
+                <i data-lucide="zap" style="width:16px;height:16px;color:#c4b5fd;"></i> All-Rounder
+              </button>
+              <button type="button" class="role-option" data-role="Batter-Wicketkeeper">
+                <i data-lucide="shield" style="width:16px;height:16px;color:#fde68a;"></i> Batter-Wicketkeeper
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="basePriceLakhs">Base Price (in Lakhs) *</label>
+            <input id="basePriceLakhs" type="number" class="form-input mono" min="5" max="10000" value="100" required />
+            <div class="flex flex-wrap gap-sm mt-sm">
+              <button type="button" class="btn btn-sm btn-outline price-preset" data-price="20">₹20L</button>
+              <button type="button" class="btn btn-sm btn-outline price-preset" data-price="50">₹50L</button>
+              <button type="button" class="btn btn-sm btn-outline price-preset" data-price="100">₹1 Cr</button>
+              <button type="button" class="btn btn-sm btn-outline price-preset" data-price="150">₹1.5 Cr</button>
+              <button type="button" class="btn btn-sm btn-outline price-preset" data-price="200">₹2 Cr</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nationality">Nationality (Optional)</label>
+            <input id="nationality" class="form-input" placeholder="e.g. India" />
+            <label class="form-label mt-sm" for="age">Age (Optional)</label>
+            <input id="age" type="number" class="form-input" min="14" max="65" placeholder="e.g. 27" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerPhoto">Player Photo (Optional)</label>
+            <input id="playerPhoto" type="file" accept="image/png,image/jpeg,image/webp" class="form-input" style="padding:7px;" />
+            <input type="hidden" id="photoUrl" value="" />
+            <span id="photoStatus" class="text-muted" style="font-size:0.78rem;">PNG/JPG/WEBP max 2MB</span>
+            <label class="form-label mt-sm" for="description">Highlights / Bio (Optional)</label>
+            <input id="description" class="form-input" placeholder="Right-hand top-order batter..." />
+          </div>
+        </div>
+
+        <div class="flex gap-sm">
+          <button type="submit" id="savePlayerBtn" class="btn btn-primary">Add Player to Pool</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-outline hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="grid-4 mb-md">
+        <input id="poolSearch" class="form-input" placeholder="Search player name..." />
+        <select id="poolRoleFilter" class="form-select">
+          <option value="">All Roles</option>
+          <option value="Batter">Batter</option>
+          <option value="Bowler">Bowler</option>
+          <option value="All-Rounder">All-Rounder</option>
+          <option value="Batter-Wicketkeeper">Batter-Wicketkeeper</option>
+        </select>
+        <select id="poolStatusFilter" class="form-select">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="live">Live on Stage</option>
+          <option value="sold">Sold</option>
+          <option value="unsold">Unsold</option>
+        </select>
+        <select id="poolSort" class="form-select">
+          <option value="order">Sort: Auction Order</option>
+          <option value="price-desc">Sort: Base Price (High → Low)</option>
+          <option value="price-asc">Sort: Base Price (Low → High)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Role</th>
+              <th>Base Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="poolTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/poolManagement.js"></script>
+</body>
+</html>

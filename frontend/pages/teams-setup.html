@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team & Captain Registration — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell">
+    <div class="flex items-center justify-between flex-wrap gap-md mb-md">
+      <div>
+        <span class="wizard-step-pill">Step 2 of 3 — Team & Captain Setup</span>
+        <h1 style="margin:10px 0 4px;" id="roomHeader">Register Participating Teams & Captains</h1>
+        <p class="text-muted" style="margin:0;">Every team is assigned ₹100 Crore virtual purse and exactly one designated captain.</p>
+      </div>
+      <div class="flex gap-sm flex-wrap">
+        <a id="changeCountLink" href="#" class="btn btn-outline btn-sm">Change Team Count</a>
+        <button id="addTeamBtn" type="button" class="btn btn-secondary btn-sm">
+          <i data-lucide="plus" style="width:16px;height:16px;"></i> Add Team
+        </button>
+      </div>
+    </div>
+
+    <div id="setupEditorSection">
+      <div id="teamsFormList" class="grid-2"></div>
+      <div class="card mt-lg flex items-center justify-between flex-wrap gap-md">
+        <div class="text-muted" style="font-size:0.9rem;">
+          Save teams to preview every franchise, captain username, and ₹100 Cr allocation before confirming.
+        </div>
+        <button id="previewTeamsBtn" class="btn btn-primary btn-lg">
+          Save & Preview Teams <i data-lucide="eye" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="previewSection" class="hidden">
+      <div class="card card-gold animate-in">
+        <div class="flex items-center justify-between flex-wrap gap-md mb-md">
+          <div>
+            <span class="badge badge-gold">PREVIEW & CONFIRMATION</span>
+            <h2 style="margin:8px 0 4px;">Review Teams & Captain Credentials</h2>
+            <p class="text-muted" style="margin:0;">Verify every team name, captain, and ₹100 Cr starting purse before locking teams.</p>
+          </div>
+          <button id="backToEditBtn" class="btn btn-outline">Edit Teams</button>
+        </div>
+
+        <div id="previewGrid" class="grid-3"></div>
+
+        <div class="flex justify-between items-center flex-wrap gap-md mt-lg">
+          <div class="text-muted" style="font-size:0.88rem;">Once confirmed, captains can log in and register their players.</div>
+          <button id="confirmTeamsBtn" class="btn btn-gold btn-lg">
+            CONFIRM TEAMS & CONTINUE <i data-lucide="check-circle-2" style="width:19px;height:19px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmedLinksSection" class="hidden mt-lg">
+      <div class="card card-emerald animate-in">
+        <span class="badge badge-live">TEAMS CONFIRMED • READY FOR PLAYER REGISTRATION</span>
+        <h2 style="margin:10px 0 6px;">Teams & Captains Confirmed</h2>
+        <p class="text-muted" style="margin:0 0 18px;">
+          Every franchise has been assigned ₹100 Crore. Share the Room Code and Captain credentials with captains so they can sign in at <strong>/captain/login</strong> for live bidding, then register the auction players as Host.
+        </p>
+        <div id="captainInvitesList" class="grid-2"></div>
+        <div class="flex justify-between items-center flex-wrap gap-md mt-lg">
+          <button id="copySpectatorBtn" class="btn btn-outline">
+            <i data-lucide="share-2" style="width:16px;height:16px;"></i> Copy Live Spectator Link
+          </button>
+          <a id="goToPoolBtn" href="#" class="btn btn-primary btn-lg">
+            Register Players & Manage Pool <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/teamsSetup.js"></script>
+</body>
+</html>

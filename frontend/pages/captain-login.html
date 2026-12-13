@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captain Login — CricBid Arena</title>
+  <link rel="icon" type="image/jpeg" href="/assets/cricbid-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell" style="max-width:480px;display:flex;align-items:center;">
+    <div class="card card-gold animate-in" style="width:100%;">
+      <div class="flex items-center gap-md mb-md">
+        <img src="/assets/cricbid-logo.jpg" alt="CricBid Logo" class="brand-logo-img" style="width:52px;height:52px;border-radius:14px;" />
+        <div>
+          <span class="badge badge-gold">CAPTAIN PORTAL</span>
+          <h1 style="margin:6px 0 0;font-size:1.6rem;">Captain Sign In</h1>
+        </div>
+      </div>
+
+      <p class="text-muted" style="margin:0 0 20px;font-size:0.92rem;">
+        Enter your unique Captain Access Credential provided by the auction host to access your franchise dashboard and live bidding.
+      </p>
+
+      <form id="captainLoginForm" class="flex" style="flex-direction:column;gap:16px;">
+        <div class="form-group">
+          <label class="form-label" for="credential">Captain Access Credential</label>
+          <input id="credential" type="password" class="form-input mono" placeholder="Enter your captain credential" autocomplete="off" required />
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-lg">
+          Enter Captain Dashboard <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+        </button>
+
+        <a href="/" class="btn btn-outline" style="width:100%;">
+          <i data-lucide="home" style="width:16px;height:16px;"></i> Back to Home Page
+        </a>
+      </form>
+    </div>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/captainLogin.js"></script>
+</body>
+</html>

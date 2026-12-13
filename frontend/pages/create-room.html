@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Auction Room — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell" style="max-width:880px;">
+    <div class="wizard-step-pill mb-md">
+      <i data-lucide="wand-2" style="width:14px;height:14px;"></i> Step 1 of 3 — Initial Setup Wizard
+    </div>
+
+    <div class="card card-emerald animate-in">
+      <h1 style="margin:0 0 6px;font-size:1.9rem;">How many teams are participating in the auction?</h1>
+      <p class="text-muted" style="margin:0 0 22px;">
+        Select between <strong>2 and 20 teams</strong>. Every team automatically receives a <strong>₹100 Crore</strong> virtual auction purse.
+      </p>
+
+      <form id="createRoomForm" class="flex" style="flex-direction:column;gap:20px;">
+        <div>
+          <div class="flex items-center justify-between mb-md">
+            <label class="form-label" style="font-size:0.95rem;">Select Number of Teams</label>
+            <span class="badge badge-gold mono" id="teamCountBadge">4 Teams</span>
+          </div>
+          <div id="teamCountGrid" class="count-grid"></div>
+          <input type="hidden" id="numberOfTeams" value="4" />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="roomName">Auction Room Name</label>
+            <input id="roomName" class="form-input" placeholder="e.g. Premier Cricket Mega Auction 2026" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hostName">Host Name</label>
+            <input id="hostName" class="form-input" placeholder="e.g. Auction Commissioner" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="hostPasscode">Host Secure Passcode (min 4 chars)</label>
+            <input id="hostPasscode" type="password" class="form-input" placeholder="Enter host passcode" minlength="4" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bidTimerSeconds">Bid Countdown Timer (Seconds)</label>
+            <input id="bidTimerSeconds" type="number" class="form-input" min="5" max="120" value="15" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="bidIncrements">Bid Progression Ladder (Lakhs, comma-separated)</label>
+            <input id="bidIncrements" class="form-input mono" value="20, 25, 30, 40, 50, 75, 100, 125, 150, 175, 200" required />
+          </div>
+          <div class="form-group" style="justify-content:center;">
+            <label class="form-label">Timer Expiry Behaviour</label>
+            <label class="flex items-center gap-sm" style="cursor:pointer;padding:10px 12px;border-radius:12px;background:var(--bg-input);border:1px solid var(--border-strong);">
+              <input id="autoConfirmOnTimer" type="checkbox" checked />
+              <span style="font-size:0.88rem;">Auto-settle & advance line by line when timer hits 0</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-md mt-sm">
+          <a href="/" class="btn btn-outline">Back to Home</a>
+          <button type="submit" id="submitCreateBtn" class="btn btn-primary btn-lg">
+            Create Auction Room <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="roomCreatedModal" class="modal-backdrop hidden">
+    <div class="modal-card animate-in" style="text-align:center;">
+      <img src="/assets/cricbid-logo.jpg" alt="CricBid Logo" class="brand-logo-img" style="width:62px;height:62px;border-radius:16px;margin:0 auto 12px;" />
+      <span class="badge badge-live">AUCTION ROOM CREATED</span>
+      <h2 style="margin:10px 0 6px;">Your Automatic Room Code</h2>
+      <p class="text-muted" style="margin:0 0 16px;font-size:0.9rem;">
+        Copy or share this unique room code with spectators and participants. Captain credentials must remain separate from this code.
+      </p>
+
+      <div class="stat-tile mb-md" style="padding:18px;">
+        <div class="stat-label">ROOM CODE</div>
+        <div id="modalRoomCode" class="mono text-gold" style="font-size:2.1rem;font-weight:900;letter-spacing:0.12em;margin-top:4px;">-</div>
+      </div>
+
+      <div class="flex flex-wrap gap-sm justify-between mb-md" style="justify-content:center;">
+        <button type="button" id="modalCopyCodeBtn" class="btn btn-primary">
+          <i data-lucide="copy" style="width:16px;height:16px;"></i> Copy Room Code
+        </button>
+        <button type="button" id="modalShareBtn" class="btn btn-gold">
+          <i data-lucide="share-2" style="width:16px;height:16px;"></i> Share
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-sm mb-md" style="justify-content:center;">
+        <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">WhatsApp</a>
+        <a id="modalTgBtn" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline">Telegram</a>
+      </div>
+
+      <a id="modalContinueBtn" href="#" class="btn btn-secondary btn-lg" style="width:100%;">
+        Continue to Team & Captain Setup <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+      </a>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/createRoom.js"></script>
+</body>
+</html>

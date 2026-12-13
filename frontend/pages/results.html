@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Auction Results — CricBid Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container page-shell">
+    <section class="card card-gold animate-in" id="resultsHero">Loading auction results...</section>
+    <section class="grid-4 mt-lg" id="resultsStatsGrid"></section>
+
+    <section class="mt-lg">
+      <h2 style="margin:0 0 14px;font-size:1.35rem;">Final Franchise Squads & Share Links</h2>
+      <div id="teamsResultsGrid" class="grid-2"></div>
+    </section>
+
+    <section class="card mt-lg" id="unsoldSection">
+      <h2 style="margin:0 0 12px;font-size:1.25rem;">Unsold Players</h2>
+      <div id="unsoldList" class="grid-3"></div>
+    </section>
+  </main>
+
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/pages/results.js"></script>
+</body>
+</html>
