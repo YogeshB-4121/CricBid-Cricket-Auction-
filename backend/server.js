@@ -47,8 +47,8 @@ function ensureReady() {
   return readyPromise;
 }
 
-function createServerApp() {
-  const app = express();
+function createServerApp(existingApp = null) {
+  const app = existingApp || express();
   const server = http.createServer(app);
   const io = new Server(server, {
     cors: { origin: true, credentials: true },
@@ -257,4 +257,5 @@ if (require.main === module) {
 module.exports = {
   createServerApp,
   startServer,
+  ensureReady,
 };

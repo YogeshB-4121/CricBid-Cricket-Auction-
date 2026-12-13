@@ -6,8 +6,5 @@
       "maxDuration": 300,
       "includeFiles": "{frontend/pages/**,backend/db/migrations/**}"
     }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.js" }
-  ]
+  }
 }
